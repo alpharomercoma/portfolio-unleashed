@@ -991,6 +991,36 @@
 		"updatedAt": "2026-06-14T00:00:00.000Z"
 	},
 	{
+		"slug": "gitting-ready-commit-to-success",
+		"title": "Gitting Ready: Commit To Success!",
+		"tagline": "A hands-on Git and GitHub seminar-workshop for FEU Tech IT students.",
+		"type": "Workshop",
+		"category": "Developer Tools",
+		"level": "Foundational",
+		"durationMinutes": 0,
+		"tags": ["Git", "GitHub", "Workshop"],
+		"abstract": "An interactive online seminar-workshop that introduces Git and GitHub, and their practical uses, to FEU Tech IT students of any year level. Through activities that simulate academic and professional project work, participants learn to manage repositories, track project changes, and contribute to shared codebases with Git commands and GitHub workflows.",
+		"outline": [],
+		"keyTakeaways": [],
+		"featured": false,
+		"status": "published",
+		"showcaseImage": "",
+		"events": [
+			{
+				"id": "gitting-ready-commit-to-success-1",
+				"eventName": "Gitting Ready: Commit To Success!",
+				"organizerName": "FEU Tech Alliance of Information Technology Students",
+				"date": "2025-11-05",
+				"venue": "Online",
+				"audienceSize": 0,
+				"slideUrl": "",
+				"videoUrl": ""
+			}
+		],
+		"createdAt": "2026-11-15T08:06:01.797Z",
+		"updatedAt": "2026-11-15T08:06:02.176Z"
+	},
+	{
 		"slug": "open-source-series-licensing-version-control-contributing-and-beyond",
 		"title": "Open Source Series: Licensing, Version Control, Contributing, and Beyond",
 		"tagline": "Everything a first-time open-source contributor needs for Hacktoberfest.",
@@ -1140,7 +1170,7 @@
 				"id": "boost-ml-research-with-tpu-research-cloud-1",
 				"eventName": "DevFest 2025",
 				"organizerName": "GDG Cloud Manila",
-				"date": "2025-10-13",
+				"date": "2025-10-11",
 				"venue": "LaunchGarage",
 				"audienceSize": 120,
 				"slideUrl": "https://docs.google.com/presentation/d/1TZMmXumbaCf4PEIHcNVOuhwniLFJyOvLjPoZrnanb78/edit",
@@ -1148,7 +1178,7 @@
 			}
 		],
 		"createdAt": "2026-11-07T08:31:10.729Z",
-		"updatedAt": "2026-11-07T08:31:11.285Z"
+		"updatedAt": "2026-11-15T08:06:02.849Z"
 	},
 	{
 		"slug": "foundations-of-multimodal-ai-fusions-architectures-and-beyond",
@@ -1193,7 +1223,7 @@
 				"eventName": "Foundations of Multimodal AI",
 				"organizerName": "Data Engineering Pilipinas",
 				"organizerLogo": "",
-				"date": "2025-07-14",
+				"date": "2025-07-20",
 				"venue": "Online",
 				"audienceSize": 40,
 				"slideUrl": "https://www.canva.com/design/DAGsYa9Ivhw/F8zdWJRzINK8vPgjArJ7Dw/view",
@@ -1201,7 +1231,7 @@
 			}
 		],
 		"createdAt": "2026-06-14T00:00:00.000Z",
-		"updatedAt": "2026-06-14T00:00:00.000Z"
+		"updatedAt": "2026-11-15T08:06:02.491Z"
 	},
 	{
 		"slug": "secure-maintain-and-manage-digital-essentials",
