@@ -12,7 +12,7 @@
 		"keyTakeaways": [],
 		"featured": true,
 		"status": "published",
-		"showcaseImage": "",
+		"showcaseImage": "/talks/covers/when-the-kv-cache-cannot-roll-back.png",
 		"events": [
 			{
 				"id": "pytorch-day-japan-2026",
@@ -215,6 +215,43 @@
 		],
 		"createdAt": "2026-11-07T08:31:07.067Z",
 		"updatedAt": "2026-11-07T08:31:07.603Z"
+	},
+	{
+		"slug": "self-hosting-lm-models",
+		"title": "Self Hosting LM Models: Concepts and Practices",
+		"tagline": "Running language models on your own hardware, from how inference works to choosing a stack.",
+		"type": "Talk",
+		"category": "AI & ML",
+		"durationMinutes": 0,
+		"tags": ["LLM", "self-hosting", "inference", "quantization"],
+		"abstract": "An internal ViableView session on running language models on your own hardware. It covers how inference works, why ASICs win over CPUs and GPUs for this work, the provider landscape of VPS, hyperscalers, and neoclouds, how accelerators compare, the software stack from Ollama and MLX to vLLM, and quantization.",
+		"outline": [
+			"How inference works: tensors, matrix multiplication, prefill, and decode",
+			"CPUs, GPUs, and ASICs in deep learning",
+			"The provider landscape: VPS, hyperscalers, and neoclouds",
+			"How accelerators compare on memory, bandwidth, and price",
+			"The compute stack: Ollama, MLX, and vLLM",
+			"Quantization and inference"
+		],
+		"keyTakeaways": [],
+		"featured": false,
+		"status": "published",
+		"showcaseImage": "/talks/covers/self-hosting-lm-models.jpg",
+		"primarySlideUrl": "https://docs.google.com/presentation/d/1S-v_Ory0MZNFY_wV5M4npKdjeuZLvxoqSjMyn4yTUuY/edit",
+		"events": [
+			{
+				"id": "self-hosting-lm-models-1",
+				"eventName": "ViableView internal session",
+				"organizerName": "ViableView",
+				"date": "2026-10-09",
+				"venue": "",
+				"audienceSize": 8,
+				"slideUrl": "https://docs.google.com/presentation/d/1S-v_Ory0MZNFY_wV5M4npKdjeuZLvxoqSjMyn4yTUuY/edit",
+				"videoUrl": ""
+			}
+		],
+		"createdAt": "2026-11-07T08:53:24.497Z",
+		"updatedAt": "2026-11-15T07:41:44.743Z"
 	},
 	{
 		"slug": "beyond-gpus-production-llms-on-aws-trainium-inferentia",
