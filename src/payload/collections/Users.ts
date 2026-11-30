@@ -6,7 +6,9 @@ import { siteSessionStrategy } from "../auth/site-session-strategy";
 /**
  * CMS accounts. There is no CMS password: Payload's local email/password login
  * is off and the site's admin session (see siteSessionStrategy) is the only way
- * in. API keys stay available for scripts and agents that need the REST API.
+ * in. No API keys either: the Embed block runs HTML on the site's own origin,
+ * so writing content must stay with the owner's interactive session (agents
+ * use the separate, HTML-free agent API).
  */
 export const Users: CollectionConfig = {
 	slug: "users",
@@ -25,7 +27,6 @@ export const Users: CollectionConfig = {
 	auth: {
 		disableLocalStrategy: true,
 		strategies: [siteSessionStrategy],
-		useAPIKey: true,
 	},
 	fields: [
 		{ name: "name", type: "text" },
