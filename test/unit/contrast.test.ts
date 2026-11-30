@@ -4,12 +4,12 @@ import path from "node:path";
 import { bundledThemes, codeToHtml } from "shiki";
 import { describe, expect, it } from "vitest";
 
-import { CODE_COLOR_REPLACEMENTS } from "@/app/blog/code-colors";
+import { CODE_COLOR_REPLACEMENTS } from "@/app/(site)/blog/code-colors";
 
 // Every colour pair the design system puts text or a chart on, against WCAG 2.2:
 // 4.5:1 for text (1.4.3), 3:1 for chart marks and control boundaries (1.4.11).
 const css = readFileSync(
-	path.resolve(__dirname, "../../src/app/globals.css"),
+	path.resolve(__dirname, "../../src/app/(site)/globals.css"),
 	"utf8",
 );
 const root = /:root\s*\{([\s\S]*?)\n\}/.exec(css)![1];
@@ -90,7 +90,7 @@ describe("syntax highlighting meets WCAG AA", () => {
 
 	it("keeps the band the test assumes", () => {
 		const moduleCss = readFileSync(
-			path.resolve(__dirname, "../../src/app/blog/Code.module.css"),
+			path.resolve(__dirname, "../../src/app/(site)/blog/Code.module.css"),
 			"utf8",
 		);
 		expect(moduleCss).toContain("bg-white/5");

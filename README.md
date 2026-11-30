@@ -5,7 +5,7 @@ the marketing pages it ships a self-serve **admin dashboard**: an editable talks
 catalogue, registry-driven content collections, a markdown About page, an image
 library, and an AI "draft a talk from your slides" feature. Content lives in
 Upstash Redis (with committed JSON seeds as the no-credentials fallback), images
-in Vercel Blob, and the blog in Sanity.
+in Vercel Blob, and the blog in **Payload CMS** on Neon Postgres.
 
 Production site: <https://alpharomer.com>
 
@@ -18,8 +18,10 @@ Production site: <https://alpharomer.com>
   talk → many delivery events, with abstract, outline, takeaways, tags, slides
   embed, and per-event venue/date/audience. Talks have a **Draft / Published**
   status; drafts are hidden from the public site.
-- **Blog** (`/blog`, `/blog/[slug]`) — powered by **Sanity**, edited in the
-  embedded Studio at `/studio`.
+- **Blog** (`/blog`, `/blog/[slug]`) — powered by **Payload CMS**, edited at
+  `/cms` with a WYSIWYG (Lexical) editor: headings, lists, tables, images and
+  files, code blocks, embeds/HTML, callouts, drafts with autosave, and Live
+  Preview of the real page while you type. Signed in with the `/admin` session.
 - **Admin dashboard** (`/admin`) — session-gated:
   - **Talks** editor with a structured, repeatable events editor and a Blob image
     picker.
@@ -32,7 +34,7 @@ Production site: <https://alpharomer.com>
   - **About** — markdown editor with image upload.
 - **PWA** — offline support via Serwist (`/offline` fallback).
 - **SEO** — native `sitemap.ts` / `robots.ts`, per-page metadata, JSON-LD, OG image.
-- **Security** — JWT cookie auth + middleware gate, brute-force-rate-limited login,
+- **Security** — JWT cookie auth + proxy gate, brute-force-rate-limited login,
   baseline security headers, magic-byte-validated uploads, schema validation on
   every write, and email alerts on sign-in / lockout.
 
@@ -46,9 +48,9 @@ Production site: <https://alpharomer.com>
 | Styling                | Tailwind CSS v4, `tailwindcss-animate`, shadcn-style UI primitives (Radix) |
 | Content store          | Upstash Redis (talks, collections, about) + committed JSON seeds           |
 | Media                  | Vercel Blob                                                                |
-| Blog CMS               | Sanity (+ embedded Studio)                                                 |
+| Blog CMS               | Payload CMS 3 at `/cms` (Neon Postgres + Vercel Blob)                      |
 | AI                     | Vercel AI SDK + Mistral (`@ai-sdk/mistral`)                                |
-| Auth                   | `jose` JWT in an HTTP-only cookie + middleware                             |
+| Auth                   | `jose` JWT in an HTTP-only cookie + proxy                                  |
 | Rate limiting / alerts | Upstash Ratelimit + Resend                                                 |
 | Validation             | Zod                                                                        |
 | PWA                    | Serwist                                                                    |
@@ -60,9 +62,8 @@ Production site: <https://alpharomer.com>
 
 ### Prerequisites
 
-- **Node.js 20+** (developed on Node 22)
-- **pnpm** — this repo is pnpm-only. `npm install` fails an ERESOLVE peer conflict
-  (`@sanity/code-input` wants `sanity@^5||^6`, the repo pins `sanity@4`).
+- **Node.js 22.23+, 24.22+ or 26.13+** (Payload's supported versions)
+- **pnpm** — this repo is pnpm-only (`pnpm-lock.yaml`).
 
 ### Install & run
 
@@ -97,19 +98,18 @@ secrets are server-only (validated in `src/env.ts` via `@t3-oss/env-nextjs`). Se
 `.env.sample` for the annotated list. Provision Upstash + Blob from the Vercel
 Marketplace.
 
-| Variable                                                                                | Enables                                                                       | Notes                                                                        |
-| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`                                   | Persistent talks, collections, about + login rate-limit + AI-draft rate-limit | `KV_REST_API_URL` / `KV_REST_API_TOKEN` also accepted                        |
-| `BLOB_READ_WRITE_TOKEN`                                                                 | Image uploads / media library (must be a **public** Blob store)               |                                                                              |
-| `ADMIN_PASSWORD` / `AUTH_SECRET`                                                        | Admin sign-in                                                                 | `AUTH_SECRET`: `openssl rand -base64 32`                                     |
-| `MISTRAL_API_KEY`                                                                       | The "Draft from slides" button                                                | Disabled without it                                                          |
-| `MISTRAL_MODEL_ID`                                                                      | Override the Mistral model                                                    | Defaults to `mistral-small-latest` (must support PDF document understanding) |
-| `TALK_DRAFTER`                                                                          | Select the draft provider                                                     | Defaults to `mistral`                                                        |
-| `RESEND_API_KEY` / `RESEND_FROM` / `ALERT_EMAIL`                                        | Email alerts on sign-in / lockout                                             | No-op without the key                                                        |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` / `_DATASET` / `_API_VERSION` / `SANITY_API_READ_TOKEN` | The blog + Studio                                                             |                                                                              |
-| `NEXT_PUBLIC_SANITY_STUDIO_PREVIEW_ORIGIN`                                              | Studio Presentation/preview                                                   | e.g. `http://localhost:3000`                                                 |
-| `NEXT_PUBLIC_SITE_URL`                                                                  | Canonical origin for metadata/sitemap/JSON-LD                                 | Defaults to `https://alpharomer.com`                                         |
-| `NEXT_PUBLIC_API_URL`                                                                   | Contact-form API client base URL                                              |                                                                              |
+| Variable                                              | Enables                                                                       | Notes                                                                        |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Persistent talks, collections, about + login rate-limit + AI-draft rate-limit | `KV_REST_API_URL` / `KV_REST_API_TOKEN` also accepted                        |
+| `BLOB_READ_WRITE_TOKEN`                               | Image uploads / media library (must be a **public** Blob store)               |                                                                              |
+| `ADMIN_PASSWORD` / `AUTH_SECRET`                      | Admin sign-in                                                                 | `AUTH_SECRET`: `openssl rand -base64 32`                                     |
+| `MISTRAL_API_KEY`                                     | The "Draft from slides" button                                                | Disabled without it                                                          |
+| `MISTRAL_MODEL_ID`                                    | Override the Mistral model                                                    | Defaults to `mistral-small-latest` (must support PDF document understanding) |
+| `TALK_DRAFTER`                                        | Select the draft provider                                                     | Defaults to `mistral`                                                        |
+| `RESEND_API_KEY` / `RESEND_FROM` / `ALERT_EMAIL`      | Email alerts on sign-in / lockout                                             | No-op without the key                                                        |
+| `DATABASE_URL` / `PAYLOAD_SECRET`                     | The blog and the CMS at `/cms`                                                | Neon via the Vercel Marketplace; `PAYLOAD_SECRET`: `openssl rand -hex 32`    |
+| `NEXT_PUBLIC_SITE_URL`                                | Canonical origin for metadata/sitemap/JSON-LD                                 | Defaults to `https://alpharomer.com`                                         |
+| `NEXT_PUBLIC_API_URL`                                 | Contact-form API client base URL                                              |                                                                              |
 
 ---
 
@@ -120,8 +120,9 @@ Marketplace.
 | Talks (+ events)                                                                        | Upstash Redis                 | `data/talks.seed.json` | `/admin/talks`        |
 | Collections (selected work, projects, awards, certifications, recommendations, gallery) | Upstash Redis                 | `data/*.seed.json`     | `/admin/<collection>` |
 | About                                                                                   | Upstash Redis (singleton)     | `data/about.seed.json` | `/admin/about`        |
-| Blog posts                                                                              | Sanity                        | —                      | `/studio`             |
+| Blog posts, authors, blog settings                                                      | Payload CMS (Neon Postgres)   | —                      | `/cms`                |
 | Images                                                                                  | Vercel Blob (`media/` prefix) | —                      | admin image picker    |
+| Blog images and files                                                                   | Vercel Blob (`blog/` prefix)  | —                      | `/cms` media library  |
 
 The committed JSON seeds are both the **no-credentials fallback** and the canonical
 source the seed scripts push into Upstash. Reads are cached with `unstable_cache`
@@ -146,13 +147,14 @@ pnpm seed-collections recommendations    # push only one collection (won't clobb
 
 ## Scripts
 
-| Command                                     | Description                                        |
-| ------------------------------------------- | -------------------------------------------------- |
-| `pnpm dev`                                  | Dev server (Turbopack); runs Sanity typegen first  |
-| `pnpm build`                                | Production build (**webpack**); runs typegen first |
-| `pnpm start`                                | Serve the production build                         |
-| `pnpm typegen`                              | Generate Sanity types (`sanity.types.ts`)          |
-| `pnpm seed-talks` / `pnpm seed-collections` | Seed Upstash from the JSON in `data/`              |
+| Command                                     | Description                                             |
+| ------------------------------------------- | ------------------------------------------------------- |
+| `pnpm dev`                                  | Dev server (Turbopack)                                  |
+| `pnpm build`                                | Payload migrations, then production build (**webpack**) |
+| `pnpm start`                                | Serve the production build                              |
+| `pnpm generate:types`                       | Regenerate `src/payload-types.ts`                       |
+| `pnpm migrate:create <name>`                | Write a migration for a Payload schema change           |
+| `pnpm seed-talks` / `pnpm seed-collections` | Seed Upstash from the JSON in `data/`                   |
 
 There is no working `lint`/`next lint` (removed in Next 16); type-check with
 `pnpm exec tsc --noEmit` — the webpack build also type-checks.
@@ -164,17 +166,17 @@ There is no working `lint`/`next lint` (removed in Next 16); type-check with
 ```
 src/
   app/
-    (marketing)          # /, /about, /gallery, /privacy
-    speaking/            # /speaking + /speaking/[slug]
-    blog/                # Sanity-backed blog
-    gallery/
-    admin/               # dashboard: talks, collections, about, login
-      actions.ts         # talk server actions
-      auth-actions.ts    # login / logout
-      collection-actions.ts
-      talk-ai-actions.ts # "Draft from slides"
+    (site)/              # every page, under the site's root layout
+      page.tsx about/ gallery/ privacy/ resume/
+      speaking/          # /speaking + /speaking/[slug]
+      blog/              # Payload-backed blog
+      admin/             # dashboard: talks, collections, about, login
+        actions.ts       # talk server actions
+        auth-actions.ts  # login / logout
+        collection-actions.ts
+        talk-ai-actions.ts # "Draft from slides"
+    (payload)/           # the CMS: admin at /cms, REST API under /api
     api/admin/{upload,media}   # Blob upload + media library (session-gated)
-    studio/              # embedded Sanity Studio
     sitemap.ts, robots.ts, manifest.json, sw.ts
   components/            # UI + admin components (image picker, sortable list, …)
   lib/
@@ -182,7 +184,7 @@ src/
     collections/         # registry, schema, store
     about/               # singleton store
     auth.ts, session.ts, ratelimit.ts, blob.ts, notify.ts, redis.ts, seo.ts, logger.ts
-  middleware.ts          # gates /admin/*
+  proxy.ts               # gates /admin/*
   env.ts                 # typed, validated env (all optional)
 data/                    # JSON seeds + source material
 docs/design-system.md    # design system notes

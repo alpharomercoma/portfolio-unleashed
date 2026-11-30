@@ -5,7 +5,11 @@ export const env = createEnv({
 	// All optional: the site must build and run without blog credentials.
 	// Features that need a given value degrade gracefully when it is absent.
 	server: {
-		SANITY_API_READ_TOKEN: z.string().min(1).optional(),
+		// Payload CMS (the blog): Neon Postgres from the Vercel Marketplace and
+		// the secret that signs CMS tokens. Without both, the blog is empty.
+		DATABASE_URL: z.string().min(1).optional(),
+		POSTGRES_URL: z.string().min(1).optional(),
+		PAYLOAD_SECRET: z.string().min(32).optional(),
 		// Talks store (Upstash Redis) + media (Vercel Blob) + admin auth.
 		UPSTASH_REDIS_REST_URL: z.string().url().optional(),
 		UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
@@ -34,19 +38,13 @@ export const env = createEnv({
 	},
 	client: {
 		NEXT_PUBLIC_API_URL: z.string().url().min(1).optional(),
-		NEXT_PUBLIC_SANITY_STUDIO_PREVIEW_ORIGIN: z
-			.string()
-			.url()
-			.min(1)
-			.optional(),
-		NEXT_PUBLIC_SANITY_PROJECT_ID: z.string().min(1).optional(),
-		NEXT_PUBLIC_SANITY_DATASET: z.string().min(1).optional(),
-		NEXT_PUBLIC_SANITY_API_VERSION: z.string().min(1).optional(),
 	},
 	// If you're using Next.js < 13.4.4, you'll need to specify the runtimeEnv manually
 	runtimeEnv: {
 		NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
-		SANITY_API_READ_TOKEN: process.env.SANITY_API_READ_TOKEN,
+		DATABASE_URL: process.env.DATABASE_URL,
+		POSTGRES_URL: process.env.POSTGRES_URL,
+		PAYLOAD_SECRET: process.env.PAYLOAD_SECRET,
 		UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
 		UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
 		BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN,
@@ -61,11 +59,6 @@ export const env = createEnv({
 		RESUME_REVALIDATE_SECRET: process.env.RESUME_REVALIDATE_SECRET,
 		AGENT_TOKENS: process.env.AGENT_TOKENS,
 		AGENT_API_READ_ONLY: process.env.AGENT_API_READ_ONLY,
-		NEXT_PUBLIC_SANITY_STUDIO_PREVIEW_ORIGIN:
-			process.env.NEXT_PUBLIC_SANITY_STUDIO_PREVIEW_ORIGIN,
-		NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-		NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
-		NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
 	},
 	emptyStringAsUndefined: true,
 });

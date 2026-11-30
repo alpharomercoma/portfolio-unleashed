@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { saveAboutAction } from "@/app/admin/about-actions";
-import { removeTalk, saveTalk } from "@/app/admin/actions";
+import { saveAboutAction } from "@/app/(site)/admin/about-actions";
+import { removeTalk, saveTalk } from "@/app/(site)/admin/actions";
 import {
 	revertAgentChange,
 	toggleAgentFreeze,
-} from "@/app/admin/agent-actions";
+} from "@/app/(site)/admin/agent-actions";
 import { getFreeze } from "@/lib/agent/service";
 import { getTalkForEdit, readTalkVersioned } from "@/lib/talks/store";
 import {
@@ -13,7 +13,7 @@ import {
 	reorderCollectionItems,
 	saveCollectionItem,
 	toggleCollectionItemVisibility,
-} from "@/app/admin/collection-actions";
+} from "@/app/(site)/admin/collection-actions";
 import {
 	getAllItems,
 	getItemsForAdmin,

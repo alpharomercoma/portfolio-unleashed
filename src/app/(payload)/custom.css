@@ -1,0 +1,5 @@
+/* Overrides for the Payload admin at /cms. Keep the site's indigo as the
+ * accent so the editor reads as part of the same product. */
+:root {
+	--theme-success-500: #5342e5;
+}

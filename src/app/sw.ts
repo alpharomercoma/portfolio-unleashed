@@ -16,11 +16,11 @@ declare global {
 
 declare const self: ServiceWorkerGlobalScope;
 
-// Admin, the API, and the Sanity Studio must always hit the network — never
-// serve a cached (stale) admin page or API response.
+// Admin, the API, and the CMS must always hit the network — never serve a
+// cached (stale) admin page or API response.
 const networkOnly: RuntimeCaching = {
 	matcher: ({ url, sameOrigin }) =>
-		sameOrigin && /^\/(admin|api|studio)(\/|$)/.test(url.pathname),
+		sameOrigin && /^\/(admin|api|cms)(\/|$)/.test(url.pathname),
 	handler: new NetworkOnly(),
 };
 

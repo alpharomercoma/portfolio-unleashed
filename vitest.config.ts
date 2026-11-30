@@ -6,6 +6,7 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			"@": path.resolve(__dirname, "src"),
+			"@payload-config": path.resolve(__dirname, "src/payload.config.ts"),
 			// Next-only modules: `server-only` throws outside a server bundle, and
 			// `next/cache` needs a request scope. Tests get inert stand-ins.
 			"server-only": path.resolve(__dirname, "test/stubs/server-only.ts"),
