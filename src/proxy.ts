@@ -3,8 +3,9 @@ import type { NextRequest } from "next/server";
 
 import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 
-// Protect /admin/* (except the login page). Unauthenticated requests are
-// redirected to the login page with a ?next back-link.
+// Protect /admin/* (except the login page) and the CMS at /cms/*, which uses
+// the same admin session. Unauthenticated requests are redirected to the login
+// page with a ?next back-link.
 export async function proxy(req: NextRequest) {
 	const { pathname } = req.nextUrl;
 	if (pathname === "/admin/login") return NextResponse.next();
@@ -19,5 +20,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-	matcher: ["/admin", "/admin/:path*"],
+	matcher: ["/admin", "/admin/:path*", "/cms", "/cms/:path*"],
 };

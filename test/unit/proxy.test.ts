@@ -85,7 +85,20 @@ describe("the admin gate", () => {
 		);
 	});
 
-	it("covers /admin and everything under it", () => {
-		expect(config.matcher).toEqual(["/admin", "/admin/:path*"]);
+	it("covers /admin, the CMS at /cms, and everything under both", () => {
+		expect(config.matcher).toEqual([
+			"/admin",
+			"/admin/:path*",
+			"/cms",
+			"/cms/:path*",
+		]);
+	});
+
+	it("gates the CMS with the same session", async () => {
+		expect(decision(await proxy(request("/cms/collections/posts")))).toBe(
+			toLogin("/cms/collections/posts"),
+		);
+		const token = await signSession();
+		expect(decision(await proxy(request("/cms", token)))).toBe("pass");
 	});
 });

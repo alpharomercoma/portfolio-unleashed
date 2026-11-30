@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import "@uiw/react-md-editor/markdown-editor.css";
 
-import { saveAboutAction } from "@/app/admin/about-actions";
+import { saveAboutAction } from "@/app/(site)/admin/about-actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

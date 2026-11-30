@@ -18,6 +18,13 @@ for (const k of [
 	"REDIS_URL",
 	"BLOB_READ_WRITE_TOKEN",
 	"RESEND_API_KEY",
+	// The CMS database is production's: tests must never reach it.
+	"DATABASE_URL",
+	"DATABASE_URL_UNPOOLED",
+	"POSTGRES_URL",
+	"POSTGRES_URL_NON_POOLING",
+	"POSTGRES_PRISMA_URL",
+	"PAYLOAD_SECRET",
 ]) {
 	delete process.env[k];
 }

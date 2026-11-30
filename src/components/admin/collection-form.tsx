@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { saveCollectionItem } from "@/app/admin/collection-actions";
+import { saveCollectionItem } from "@/app/(site)/admin/collection-actions";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

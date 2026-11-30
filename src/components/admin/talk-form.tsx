@@ -4,8 +4,8 @@ import { Loader2, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { saveTalk } from "@/app/admin/actions";
-import { draftTalkFromSlides } from "@/app/admin/talk-ai-actions";
+import { saveTalk } from "@/app/(site)/admin/actions";
+import { draftTalkFromSlides } from "@/app/(site)/admin/talk-ai-actions";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { TalkEventsEditor } from "@/components/admin/talk-events-editor";
 import { Button } from "@/components/ui/button";

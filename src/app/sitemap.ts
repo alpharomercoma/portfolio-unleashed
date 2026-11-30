@@ -1,17 +1,12 @@
 import type { MetadataRoute } from "next";
-import { defineQuery } from "next-sanity";
 
 import { SITE_URL } from "@/lib/seo";
 import { latestEventDate } from "@/lib/talks/schema";
 import { getPublishedTalks } from "@/lib/talks/store";
-import { sanityFetch } from "@/sanity/lib/fetch";
+import { getPublishedPosts } from "@/lib/blog/posts";
 
 // Regenerate at most hourly so admin-added talks/posts appear without a redeploy.
 export const revalidate = 3600;
-
-const blogSlugs = defineQuery(
-	`*[_type == "post" && defined(slug.current)]{ "slug": slug.current, "date": coalesce(date, _updatedAt) }`,
-);
 
 function toDate(value?: string): Date | undefined {
 	if (!value) return undefined;
@@ -38,15 +33,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		priority: 0.6,
 	}));
 
-	const posts =
-		(await sanityFetch({
-			query: blogSlugs,
-			perspective: "published",
-			stega: false,
-		}).catch(() => [])) ?? [];
-	const blogRoutes: MetadataRoute.Sitemap = (
-		posts as { slug: string; date?: string }[]
-	).map((p) => ({
+	// Not caught either: on an outage the previous sitemap stays up.
+	const posts = await getPublishedPosts({ limit: 1000 });
+	const blogRoutes: MetadataRoute.Sitemap = posts.map((p) => ({
 		url: `${SITE_URL}/blog/${p.slug}`,
 		lastModified: toDate(p.date),
 		changeFrequency: "yearly",

@@ -26,7 +26,7 @@ import {
 	removeCollectionItem,
 	reorderCollectionItems,
 	toggleCollectionItemVisibility,
-} from "@/app/admin/collection-actions";
+} from "@/app/(site)/admin/collection-actions";
 import { HiddenBadge } from "@/components/admin/hidden-badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

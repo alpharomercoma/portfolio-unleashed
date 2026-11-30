@@ -17,8 +17,11 @@ const eslintConfig = defineConfig([
 		"out/**",
 		"build/**",
 		"next-env.d.ts",
-		// Generated, not hand-written: Sanity types and the Serwist worker bundle.
-		"sanity.types.ts",
+		// Generated, not hand-written: Payload's types, import map, and
+		// migrations, and the Serwist worker bundle.
+		"src/payload-types.ts",
+		"src/app/(payload)/cms/importMap.js",
+		"src/migrations/**",
 		"public/sw.js",
 		"public/swe-worker-*.js",
 	]),

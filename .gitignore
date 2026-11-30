@@ -67,9 +67,10 @@ next-env.d.ts
 **/public/sitemap-*.xml
 **/public/sitemap.xml
 
-# sanity
-schema.json
 .env*.local
+
+# Payload CMS: local-disk uploads when Vercel Blob isn't configured
+/media
 
 # bubblewrap / android twa — never commit signing keys or build binaries
 **/*.keystore
