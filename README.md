@@ -32,7 +32,7 @@ Production site: <https://alpharomer.com>
   - **About** — markdown editor with image upload.
 - **PWA** — offline support via Serwist (`/offline` fallback).
 - **SEO** — native `sitemap.ts` / `robots.ts`, per-page metadata, JSON-LD, OG image.
-- **Security** — JWT cookie auth + middleware gate, brute-force-rate-limited login,
+- **Security** — JWT cookie auth + proxy gate, brute-force-rate-limited login,
   baseline security headers, magic-byte-validated uploads, schema validation on
   every write, and email alerts on sign-in / lockout.
 
@@ -48,7 +48,7 @@ Production site: <https://alpharomer.com>
 | Media                  | Vercel Blob                                                                |
 | Blog CMS               | Sanity (+ embedded Studio)                                                 |
 | AI                     | Vercel AI SDK + Mistral (`@ai-sdk/mistral`)                                |
-| Auth                   | `jose` JWT in an HTTP-only cookie + middleware                             |
+| Auth                   | `jose` JWT in an HTTP-only cookie + proxy                                  |
 | Rate limiting / alerts | Upstash Ratelimit + Resend                                                 |
 | Validation             | Zod                                                                        |
 | PWA                    | Serwist                                                                    |
@@ -182,7 +182,7 @@ src/
     collections/         # registry, schema, store
     about/               # singleton store
     auth.ts, session.ts, ratelimit.ts, blob.ts, notify.ts, redis.ts, seo.ts, logger.ts
-  middleware.ts          # gates /admin/*
+  proxy.ts               # gates /admin/*
   env.ts                 # typed, validated env (all optional)
 data/                    # JSON seeds + source material
 docs/design-system.md    # design system notes

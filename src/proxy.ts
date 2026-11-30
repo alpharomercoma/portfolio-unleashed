@@ -5,7 +5,7 @@ import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 
 // Protect /admin/* (except the login page). Unauthenticated requests are
 // redirected to the login page with a ?next back-link.
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
 	const { pathname } = req.nextUrl;
 	if (pathname === "/admin/login") return NextResponse.next();
 

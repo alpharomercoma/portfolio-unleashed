@@ -56,7 +56,7 @@ Content lives in **Upstash Redis** (talks, collections, about) and **Sanity** (b
 
 ### Auth
 
-`jose`-signed JWT in an HTTP-only cookie. `src/middleware.ts` gates `/admin/*` (matcher excludes `/admin/login`), redirecting unauthenticated requests to login with a `?next` back-link. Auth helpers live in `src/lib/auth.ts` / `session.ts`. Login is brute-force rate-limited (`src/lib/ratelimit.ts`, Upstash Ratelimit) and can email sign-in/lockout alerts via Resend (`src/lib/notify.ts`).
+`jose`-signed JWT in an HTTP-only cookie. `src/proxy.ts` gates `/admin/*` (letting `/admin/login` through), redirecting unauthenticated requests to login with a `?next` back-link. Auth helpers live in `src/lib/auth.ts` / `session.ts`. Login is brute-force rate-limited (`src/lib/ratelimit.ts`, Upstash Ratelimit) and can email sign-in/lockout alerts via Resend (`src/lib/notify.ts`).
 
 ### Agent API
 
@@ -78,7 +78,7 @@ src/
     api/admin/{upload,media}   # Blob upload + media library (session-gated)
     sitemap.ts robots.ts manifest.json sw.ts
   lib/                   # talks/ collections/ about/ + auth, session, ratelimit, blob, notify, redis, seo, logger
-  middleware.ts env.ts
+  proxy.ts env.ts
 data/                    # JSON seeds (canonical + fallback)
 scripts/                 # typegen, seed-*, migrate-images-to-blob
 ```

@@ -20,7 +20,7 @@ export default async function AdminLayout({
 	children: React.ReactNode;
 }) {
 	// The login page renders without the admin chrome; everything else is gated
-	// by middleware and shows the dashboard shell.
+	// by the proxy and shows the dashboard shell.
 	if (!(await getSession())) return <>{children}</>;
 
 	return <AdminShell navItems={navItems}>{children}</AdminShell>;

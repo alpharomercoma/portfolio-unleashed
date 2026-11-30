@@ -1,8 +1,7 @@
 import { SignJWT, jwtVerify } from "jose";
 
-// Edge-safe single-admin auth: a password is verified once, then a signed JWT is
-// stored in an HTTP-only cookie. No node:crypto so this module is safe to import
-// from middleware (edge runtime).
+// Single-admin auth: a password is verified once, then a signed JWT is stored in an
+// HTTP-only cookie. src/proxy.ts checks it in front of every /admin route.
 
 export const SESSION_COOKIE = "alpha_admin";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
@@ -35,7 +34,7 @@ export async function verifySession(
 	}
 }
 
-/** Constant-time-ish password comparison (no node:crypto, edge-safe). */
+/** Constant-time-ish password comparison. */
 export function checkPassword(input: string): boolean {
 	const expected = process.env.ADMIN_PASSWORD ?? "";
 	if (!expected || input.length !== expected.length) return false;
