@@ -87,7 +87,7 @@ src/
   app/
     (site)/              # the site's root layout and every page (URLs unchanged by the group)
       page.tsx about/ gallery/ privacy/ resume/ offline/
-      speaking/          # /speaking + /speaking/[slug] — one talk → many events; draft/published status
+      speaking/          # /speaking + /speaking/[slug] — one entry per deck, by year; draft/published status
       blog/              # Payload-backed blog (rich-text.tsx renders Lexical)
       admin/             # dashboard; *-actions.ts server actions (talks, auth, collections, talk-ai)
     (payload)/           # Payload's own root layout: admin at /cms, REST at /api/[...slug]
