@@ -3,3 +3,52 @@
 :root {
 	--theme-success-500: #5342e5;
 }
+
+/*
+ * Editing layout (desktop): the writing is always on the right.
+ * - Live Preview open: the real page on the left, the editor on the right.
+ * - Live Preview closed: the sidebar fields (slug, date, author, cover,
+ *   excerpt) on the left, the editor on the right.
+ *
+ * Payload already mirrors this layout for right-to-left languages; these
+ * rules reuse its RTL values (gutters, divider side) for the left-to-right
+ * admin. At 1024px and below Payload stacks everything, so nothing changes.
+ */
+@media (min-width: 1025px) {
+	/* Live Preview open: preview left, editor right. */
+	[dir="ltr"]
+		.collection-edit.collection-edit--is-live-previewing
+		.collection-edit__main-wrapper {
+		flex-direction: row-reverse;
+	}
+	[dir="ltr"]
+		.collection-edit.collection-edit--is-live-previewing
+		.document-fields__edit {
+		border-right: 0;
+		border-left: var(--main-border, 1px solid var(--theme-elevation-100));
+	}
+	/* The soft shadow between editor and preview follows the preview. */
+	[dir="ltr"] .collection-edit__main--is-live-previewing::after {
+		right: auto;
+		left: 0;
+		transform: scaleX(-1);
+	}
+
+	/* Live Preview closed: sidebar fields left, editor right. */
+	[dir="ltr"]
+		.document-fields--has-sidebar:not(.document-fields--force-sidebar-wrap) {
+		flex-direction: row-reverse;
+	}
+	[dir="ltr"] .document-fields:not(.document-fields--force-sidebar-wrap) {
+		--sidebar-gutter-h-left: var(--gutter-h);
+		--sidebar-gutter-h-right: calc(var(--base) * 2);
+		--main-gutter-h-left: calc(var(--base) * 2);
+		--main-gutter-h-right: var(--gutter-h);
+	}
+	[dir="ltr"]
+		.document-fields--has-sidebar:not(.document-fields--force-sidebar-wrap)
+		.document-fields__edit {
+		border-right: 0;
+		border-left: var(--main-border);
+	}
+}
