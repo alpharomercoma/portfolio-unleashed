@@ -27,6 +27,9 @@ export const Posts: CollectionConfig<"posts"> = {
 		defaultColumns: ["title", "date", "_status", "updatedAt"],
 		listSearchableFields: ["title", "slug", "excerpt"],
 		livePreview: {
+			// Payload's WYSIWYG: the real /blog page renders beside the editor
+			// and follows every autosave, so a post opens in that view.
+			openByDefault: true,
 			url: ({ data }) => postPreviewPath(data?.slug as string | undefined),
 		},
 		preview: (data) => postPreviewPath(data?.slug as string | undefined),
