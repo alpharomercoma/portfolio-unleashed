@@ -11,6 +11,7 @@ import { Posts } from "./payload/collections/Posts";
 import { Users } from "./payload/collections/Users";
 import { postEditor } from "./payload/editor";
 import { BlogSettings } from "./payload/globals/BlogSettings";
+import { uniqueClientUploadNames } from "./payload/plugins/unique-client-upload-names";
 
 // Resolved from the project root (where both `next` and the `payload` CLI run)
 // rather than import.meta.url, which this CommonJS-default package can't use
@@ -83,6 +84,8 @@ export default buildConfig({
 			// function body limit.
 			clientUploads: true,
 		}),
+		// Must run after vercelBlobStorage: it wraps that plugin's endpoint.
+		uniqueClientUploadNames,
 	],
 	sharp,
 	typescript: { outputFile: path.resolve(src, "payload-types.ts") },

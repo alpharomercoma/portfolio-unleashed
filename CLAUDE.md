@@ -62,6 +62,7 @@ The blog is edited in Payload at **`/cms`** (admin route; REST API at `/api/*` f
 - **Sign-in:** no CMS password. `src/payload/auth/site-session-strategy.ts` accepts the site's `/admin` session cookie (local strategy disabled), so `/admin/login` covers both; `src/proxy.ts` gates `/cms/*` too.
 - **Editor:** Lexical with Payload's full default feature set plus fixed toolbar, tables, and blocks (code, embed/HTML, callout) in `src/payload/editor.ts` / `blocks.ts`. Posts have drafts with autosave and **Live Preview**: `/api/draft-mode/enable` checks the CMS user, enables draft mode, and `/blog/[slug]` renders the latest draft with `RefreshRouteOnSave`.
 - **Reads:** `src/lib/blog/posts.ts` (published reads cached under `BLOG_TAG`, expired by the collections' `afterChange`/`afterDelete` hooks; drafts read uncached; same throw-in-production rule as the stores). Rendering: `src/app/(site)/blog/rich-text.tsx` maps Lexical nodes onto the blog's existing typography.
+- **Upload workaround:** `src/payload/plugins/unique-client-upload-names.ts` renames a browser upload whose filename is already taken. Without it, `@payloadcms/storage-vercel-blob` 3.94 "overwrites" `blog/<name>` (breaking the new image and replacing an imported one). Drop it once upstream stops matching names without the `_objectKey` folder.
 - **History:** imported from Sanity by `scripts/migrate-sanity-to-payload.ts` (read-only on Sanity, idempotent via `sanityId`). The Sanity project and its Vercel env vars are intentionally left in place.
 
 ### Registry-driven collections
