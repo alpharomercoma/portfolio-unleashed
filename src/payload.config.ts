@@ -19,6 +19,19 @@ import { uniqueClientUploadNames } from "./payload/plugins/unique-client-upload-
 const src = path.resolve(process.cwd(), "src");
 
 /**
+ * Neon's URLs say `sslmode=require`, which node-postgres already treats as
+ * `verify-full` while printing a deprecation notice on every connection (and
+ * Vercel files stderr as an error). Saying `verify-full` keeps today's
+ * behavior and drops the notice.
+ */
+export function withVerifiedSsl(url: string): string {
+	return url.replace(
+		/([?&])sslmode=(?:prefer|require|verify-ca)(?=&|$)/,
+		"$1sslmode=verify-full",
+	);
+}
+
+/**
  * Payload CMS: the blog's content store and editor, mounted at /cms.
  *
  * - Database: Neon Postgres from the Vercel Marketplace (DATABASE_URL).
@@ -63,8 +76,9 @@ export default buildConfig({
 	editor: postEditor,
 	db: postgresAdapter({
 		pool: {
-			connectionString:
+			connectionString: withVerifiedSsl(
 				process.env.DATABASE_URL || process.env.POSTGRES_URL || "",
+			),
 		},
 		push: false,
 		migrationDir: path.resolve(src, "migrations"),
