@@ -27,6 +27,7 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
 import { SlugField as SlugField_2b8867833a34864a02ddf429b0728a40 } from "@payloadcms/next/client";
+import { default as default_cff68d8a01ec77b48b878f6c7716dee4 } from "@/payload/components/SaveIndicator";
 import { FolderTableCell as FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1 } from "@payloadcms/next/rsc";
 import { FolderField as FolderField_f9c02e79a4aed9a3924487c0cd4cafb1 } from "@payloadcms/next/rsc";
 import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } from "@payloadcms/next/client";
@@ -95,6 +96,8 @@ export const importMap = {
 		ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
 	"@payloadcms/next/client#SlugField":
 		SlugField_2b8867833a34864a02ddf429b0728a40,
+	"@/payload/components/SaveIndicator#default":
+		default_cff68d8a01ec77b48b878f6c7716dee4,
 	"@payloadcms/next/rsc#FolderTableCell":
 		FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1,
 	"@payloadcms/next/rsc#FolderField":
