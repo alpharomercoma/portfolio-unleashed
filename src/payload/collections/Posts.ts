@@ -33,6 +33,13 @@ export const Posts: CollectionConfig<"posts"> = {
 			url: ({ data }) => postPreviewPath(data?.slug as string | undefined),
 		},
 		preview: (data) => postPreviewPath(data?.slug as string | undefined),
+		components: {
+			edit: {
+				// A steady "Saved" beside Publish in place of Payload's autosave
+				// text, which changes on every pause in typing.
+				beforeDocumentControls: ["@/payload/components/SaveIndicator"],
+			},
+		},
 	},
 	access: {
 		read: signedInOrPublished,

@@ -52,3 +52,46 @@
 		border-left: var(--main-border);
 	}
 }
+
+/*
+ * Autosave status: Payload's "Saving… / Last saved less than a minute ago"
+ * text flips on every pause in typing. Its list item stays mounted (that
+ * component runs autosave) but is hidden; SaveIndicator, beside Publish,
+ * shows a steady state instead.
+ */
+.doc-controls__list-item:has(> .autosave) {
+	display: none;
+}
+.save-indicator {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	/* Fixed width so "Saved" and "Saving…" don't nudge the buttons. */
+	min-width: 5.5rem;
+	justify-content: flex-end;
+	white-space: nowrap;
+	color: var(--theme-elevation-500);
+	font-size: 0.8125rem;
+	cursor: default;
+}
+.save-indicator__dot {
+	width: 0.4rem;
+	height: 0.4rem;
+	border-radius: 999px;
+	background: var(--theme-success-500);
+	transition: background-color 200ms ease;
+}
+.save-indicator[data-state="saving"] .save-indicator__dot {
+	background: var(--theme-elevation-400);
+	animation: save-indicator-pulse 1.2s ease-in-out infinite;
+}
+@keyframes save-indicator-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.save-indicator[data-state="saving"] .save-indicator__dot {
+		animation: none;
+	}
+}
